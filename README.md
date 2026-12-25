@@ -11,6 +11,8 @@ Simulador de caminhão para **MSX2**, visto de dentro da cabine. O ano é 1987: 
 
 ## Como jogar
 
+📖 **[Leia o manual completo](MANUAL.md)**: fretes, dicas das duas estradas, gírias do PX e o cabo do volante do ColecoVision.
+
 Você precisa de um MSX2, um drive de 720 KB e uma **MegaRAM de 256 KB** ou mais. No [WebMSX](https://webmsx.org), ligue a extensão MegaRAM.
 
 1. Ligue o micro com `discos/TAPETAO_DISCO1_JOGO.dsk`.
