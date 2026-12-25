@@ -1,0 +1,10 @@
+gen/
+bin/
+out/
+e2/
+tools/font5.h
+src/banks.inc
+src/banksd.inc
+*.lst
+*.sym
+__pycache__/
