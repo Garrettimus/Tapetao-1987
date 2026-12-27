@@ -9,6 +9,8 @@ Simulador de caminhão para **MSX2**, visto de dentro da cabine. O ano é 1987: 
 | ![Pedágio na Imigrantes](imagens/pedagio.png) | ![Caminhão de tora na mata](imagens/transamazonica.png) |
 | ![Chegada na balsa](imagens/balsa.png) | ![Contramão à noite](imagens/noite.png) |
 
+**Versão atual: 1.1** · [o que mudou](NOVIDADES.md)
+
 ## Como jogar
 
 📖 **[Leia o manual completo](MANUAL.md)**: fretes, dicas das duas estradas, gírias do PX e o cabo do volante do ColecoVision.

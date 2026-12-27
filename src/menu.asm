@@ -351,6 +351,11 @@ MENU2:  ld sp,0F000h
         call linha
         pop bc
         djnz .a
+        ld a,LILAS
+        ld (fcol),a
+        ld hl,MVER
+        ld de,0CCA2h    ; x=204, y=162
+        call txt8
         ld a,(erroc)
         or a
         jr z,.ro
@@ -840,6 +845,7 @@ pede:   call clique
         djnz .p
         jp 0C000h
         ENDIF
+MVER    db "V1.1",0        ; versao do jogo
 MSEM    db "ESTA ESTRADA VEM EM BREVE! ",0
 TECLAS  db "*TECLAS            JOYSTICK",0
         db "SETAS   VOLANTE    LADOS",0
