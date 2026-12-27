@@ -18,7 +18,7 @@ Leve a carga do planalto até a Baixada antes do fim do prazo, com o mínimo de 
 
 ### Os fretes
 
-Na **Imigrantes**, você desce do planalto para a Baixada Santista. Na **Transamazônica**, vai pela terra até a balsa do rio Xingu, no Pará.
+Na **Imigrantes**, você desce do planalto para a Baixada Santista. Na **Transamazônica**, vai pela terra até a balsa do rio Xingu, no Pará. Na **Rio–Santos**, segue à beira-mar, entre a praia e a serra.
 
 | Estrada | Destino | Carga | Frete base | Risco |
 | --- | --- | --- | --- | --- |
@@ -26,11 +26,14 @@ Na **Imigrantes**, você desce do planalto para a Baixada Santista. Na **Transam
 | Imigrantes | Cubatão | Ouro líquido (combustível) | Cz$ 20.500 | Dano em dobro |
 | Transamazônica | Altamira | Cacau | Cz$ 18.500 | Normal |
 | Transamazônica | Itaituba | Ouro líquido (combustível) | Cz$ 21.500 | Dano em dobro |
+| Rio–Santos | Ubatuba | Peixe | Cz$ 17.500 | Normal |
+| Rio–Santos | São Sebastião | Ouro líquido (óleo) | Cz$ 21.000 | Dano em dobro |
 
-### Pedágio, balsa e chegada
+### Pedágio, balsa, posto e chegada
 
 - **Pedágio (Imigrantes):** são dois, de Cz$ 150 cada. Chegue abaixo de 30 km/h; quem passa correndo leva multa de Cz$ 800.
 - **Balsa (Transamazônica):** a travessia custa Cz$ 250. Quem chega correndo estraga parte da carga.
+- **Posto (Rio–Santos):** encher o tanque custa Cz$ 200. Entre freando: quem chega correndo estraga parte da carga.
 - **Para pagar:** aperte Espaço ou o botão A. O relógio fica parado enquanto você paga.
 - **Na chegada:** veja quanto recebeu. Quando aparecer “APERTE ESPAÇO” no meio da tela, aperte para voltar ao menu.
 
@@ -51,7 +54,7 @@ Você precisa de um MSX2, um drive e uma MegaRAM de 256 KB ou mais.
 3. Quando o jogo pedir, ponha o disco da estrada no drive e aperte Espaço.
 4. Espere a barra amarela encher. A viagem começa sozinha.
 
-Cada estrada vem num disquete próprio. O disco 2 é a Imigrantes e o disco 3 é a Transamazônica. Para mudar de estrada, volte ao menu com ESC. Se quiser repetir a mesma, não precisa do disco.
+Cada estrada vem num disquete próprio. O disco 2 é a Imigrantes, o disco 3 é a Transamazônica e o disco 4 é a Rio–Santos. Para mudar de estrada, volte ao menu com ESC. Se quiser repetir a mesma, não precisa do disco.
 
 ### No menu
 
@@ -92,6 +95,13 @@ Cada estrada vem num disquete próprio. O disco 2 é a Imigrantes e o disco 3 é
 - **Atoleiro:** entre devagar, em 2ª marcha, e não tire o pé. Com chuva, pode precisar da 1ª.
 - **Boi e buraco:** quando o PX avisar, baixe para menos de 45 km/h.
 - **Terra:** o caminhão demora mais para frear. Não há radar, nem guard-rail: quem sai da pista vai para o mato ou para o barranco.
+
+### Na Rio–Santos
+
+- **Mão dupla:** a faixa da esquerda é a contramão, mesmo no asfalto. Quando o PX disser “Olha quem vem”, fique na direita.
+- **Queda de barreira:** a terra fecha a sua faixa no costão. A placa e o PX avisam antes: passe para a esquerda, contorne e volte. Quem bate para na hora e perde muita carga.
+- **Costão:** a estrada faz curva entre a pedra, à direita, e o mar, à esquerda. Entre nas curvas mais devagar.
+- **Radar:** aqui tem. O limite é 60 km/h.
 
 ## O que dizem no PX
 
@@ -178,12 +188,12 @@ Deixe o volante reto ao começar a viagem: essa posição vira o centro. Se ele 
 
 ## Ficha técnica
 
-Esta é a versão de protótipo, em três disquetes de 720 KB: o jogo, a Imigrantes e a Transamazônica.
+Esta é a versão de protótipo, em quatro disquetes de 720 KB: o jogo, a Imigrantes, a Transamazônica e a Rio–Santos.
 
 - **Máquina:** MSX2, com o jogo em SCREEN 4 e a abertura em SCREEN 8
 - **Cartucho:** ROM de 512 KB, mapper ASCII8, só para testes
 - **Estrada:** cada uma ocupa 248 KB da MegaRAM de 256
 - **Imagem:** estrada em 3D gerada no PC e comprimida em tiles; o MSX escolhe o quadro pela posição do caminhão
-- **Cenário:** inspirado na Rodovia dos Imigrantes e na Transamazônica (BR-230), com distâncias comprimidas
+- **Cenário:** inspirado na Rodovia dos Imigrantes, na Transamazônica (BR-230) e na Rio–Santos (BR-101), com distâncias comprimidas
 
 **Criação:** Garrettimus, com programação e gráficos feitos com o Claude.

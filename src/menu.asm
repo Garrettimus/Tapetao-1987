@@ -769,16 +769,17 @@ OPC     dw estr
         dw choice
         db 2,NESTR
         dw tempo
-        db 6,NESTR+4
+        db 6,NESTR+6
         dw nivel
-        db 3,NESTR+10
+        db 3,NESTR+12
         dw ctl
-        db 3,NESTR+13
+        db 3,NESTR+15
 NESTR   equ 5
-ESTRN   equ 2          ; estradas prontas
-MVAL    db "1 IMIGRANTES     ",0,"2 TRANSAMAZ^NICA ",0,"3 R[GIS          ",0,"4 RIO-SANTOS     ",0,"5 BEL[M-BRAS\\LIA ",0
+ESTRN   equ 3          ; estradas prontas
+MVAL    db "1 IMIGRANTES     ",0,"2 TRANSAMAZ^NICA ",0,"3 RIO-SANTOS     ",0,"4 R[GIS          ",0,"5 BEL[M-BRAS\\LIA ",0
         db "SANTOS: A&]CAR   ",0,"CUBAT#O: DIESEL  ",0
         db "ALTAMIRA: CACAU  ",0,"ITAITUBA: DIESEL ",0
+        db "UBATUBA: PEIXE   ",0,"S.SEBASTI#O: @LEO",0
         db "SOL              ",0,"FIM DE TARDE     ",0,"NOITE            ",0,"CHUVA            ",0,"NEBLINA          ",0,"NOITE COM CHUVA  ",0
         db "INICIANTE        ",0,"INTERMEDI;RIO    ",0,"PROFISSIONAL     ",0
         db "TECLADO/JOYSTICK ",0,"VOLANTE COLECO   ",0,"VOLANTE ATARI    ",0
@@ -845,7 +846,7 @@ pede:   call clique
         djnz .p
         jp 0C000h
         ENDIF
-MVER    db "V1.1",0        ; versao do jogo
+MVER    db "V1.2",0        ; versao do jogo
 MSEM    db "ESTA ESTRADA VEM EM BREVE! ",0
 TECLAS  db "*TECLAS            JOYSTICK",0
         db "SETAS   VOLANTE    LADOS",0

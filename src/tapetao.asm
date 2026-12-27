@@ -11,10 +11,14 @@ B3      equ 7800h      ; janela A000h
         ENDIF
         INCLUDE "../gen/disco.inc"
         INCLUDE "../gen/cab.inc"
+        IFDEF ESTR3
+        INCLUDE "../e3/gen/route.inc"
+        ELSE
         IFDEF ESTR2
         INCLUDE "../e2/gen/route.inc"
         ELSE
         INCLUDE "../gen/route.inc"
+        ENDIF
         ENDIF
         INCLUDE "../gen/dataaddr.inc"
 VDW     equ 98h
@@ -1201,23 +1205,35 @@ tile:   ; e = lugar, bc = desenho, d = coluna de cor
         DISPLAY "livre antes do bloco: ",/D,7800h-$
         ASSERT $<=7800h
         ds 7800h-$,0FFh
+        IFDEF ESTR3
+        INCLUDE "estr3.asm"
+        ELSE
         IFDEF ESTR2
         INCLUDE "estr2.asm"
         ELSE
         INCLUDE "estr1.asm"
         ENDIF
+        ENDIF
         DISPLAY "livre no bloco: ",/D,8000h-$
         ds 8000h-$,0FFh
         IFDEF DISCO
+        IFDEF ESTR3
+        SAVEBIN "../e3/gen/prog.bin",4000h,4000h
+        ELSE
         IFDEF ESTR2
         SAVEBIN "../e2/gen/prog.bin",4000h,4000h
         ELSE
         SAVEBIN "../gen/prog.bin",4000h,4000h
         ENDIF
+        ENDIF
+        ELSE
+        IFDEF ESTR3
+        SAVEBIN "../e3/gen/code.bin",4000h,4000h
         ELSE
         IFDEF ESTR2
         SAVEBIN "../e2/gen/code.bin",4000h,4000h
         ELSE
         SAVEBIN "../gen/code.bin",4000h,4000h
+        ENDIF
         ENDIF
         ENDIF

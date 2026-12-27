@@ -1,6 +1,6 @@
 ; bloco da estrada 1: Imigrantes (mesmos enderecos em todas; vai no comeco do ESTRADA.DAT)
 ESTR    db 1
-FLAGS   db 0            ; bit 0: terra e mao dupla
+FLAGS   db 0            ; 1 mao dupla, 2 terra, 4 corredor de mata, 8 parada estraga a carga
 KMI     db 36
 LIME    dw 2200         ; limite a esquerda (1/256 m) e onde para depois da batida
 LIMER   dw -2100

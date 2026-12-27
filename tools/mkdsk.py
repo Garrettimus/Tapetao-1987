@@ -19,8 +19,8 @@ if __name__=='__main__':
     base=sys.argv[1];R=lambda f:open('gen/'+f,'rb').read()
     prog=bytearray(R('prog.bin'));prog[0x3800]=0   # nenhuma estrada carregada ainda
     grava(base,[('AUTOEXEC.BAS',b'10 SCREEN 0:KEY OFF:BLOAD"TAPETAO.BIN",R\r\n\x1a'),('TAPETAO.BIN',R('TAPETAO.BIN')),('ABERTURA.DAT',R('abertura.bin')),('PROGRAMA.DAT',R('roda.bin')+R('pag2.bin')+bytes(prog))],'out/TAPETAO_DISCO1_JOGO.dsk')
-    a,b=(open(f'{g}/prog.bin','rb').read() for g in('gen','e2/gen'));assert a[:0x3800]==b[:0x3800],'programas diferentes'
-    for n,g,nome in((1,'gen','DISCO2_IMIGRANTES'),(2,'e2/gen','DISCO3_TRANSAMAZONICA')):
+    assert len({open(f'{g}/prog.bin','rb').read()[:0x3800] for g in('gen','e2/gen','e3/gen')})==1,'programas diferentes'
+    for n,g,nome in((1,'gen','DISCO2_IMIGRANTES'),(2,'e2/gen','DISCO3_TRANSAMAZONICA'),(3,'e3/gen','DISCO4_RIO_SANTOS')):
         r=lambda f:open(f'{g}/{f}','rb').read();p=r('prog.bin');assert p[0x3800]==n
         f=p[0x3800:].ljust(4096,b'\xff')+r('pag2.bin')[:12288]+r('road.bin')+r('VISTAB.DAT');assert len(f)==320*1024
         grava(base,[('ESTRADA.DAT',f)],f'out/TAPETAO_{nome}.dsk')

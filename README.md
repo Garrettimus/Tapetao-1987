@@ -9,17 +9,21 @@ Simulador de caminhão para **MSX2**, visto de dentro da cabine. O ano é 1987: 
 | ![Pedágio na Imigrantes](imagens/pedagio.png) | ![Caminhão de tora na mata](imagens/transamazonica.png) |
 | ![Chegada na balsa](imagens/balsa.png) | ![Contramão à noite](imagens/noite.png) |
 
-**Versão atual: 1.1** · [o que mudou](NOVIDADES.md)
+| Rio–Santos: queda de barreira | Rio–Santos: posto |
+| --- | --- |
+| ![Barreira caída no costão](imagens/rio-santos.png) | ![Posto à beira-mar](imagens/posto.png) |
+
+**Versão atual: 1.2** · [o que mudou](NOVIDADES.md)
 
 ## Como jogar
 
-📖 **[Leia o manual completo](MANUAL.md)**: fretes, dicas das duas estradas, gírias do PX e o cabo do volante do ColecoVision.
+📖 **[Leia o manual completo](MANUAL.md)**: fretes, dicas das três estradas, gírias do PX e o cabo do volante do ColecoVision.
 
 Você precisa de um MSX2, um drive de 720 KB e uma **MegaRAM de 256 KB** ou mais. No [WebMSX](https://webmsx.org), ligue a extensão MegaRAM.
 
 1. Ligue o micro com `discos/TAPETAO_DISCO1_JOGO.dsk`.
 2. Escolha a estrada no menu e vá em "Pegar a estrada".
-3. Quando o jogo pedir, ponha o disco 2 (Imigrantes) ou o disco 3 (Transamazônica) e aperte Espaço.
+3. Quando o jogo pedir, ponha o disco 2 (Imigrantes), o 3 (Transamazônica) ou o 4 (Rio–Santos) e aperte Espaço.
 
 | Tecla | Ação | Joystick |
 | --- | --- | --- |
@@ -29,7 +33,7 @@ Você precisa de um MSX2, um drive de 720 KB e uma **MegaRAM de 256 KB** ou mais
 | C | Freio motor | |
 | L | Farol | |
 | V | Limpador | |
-| Espaço | Buzina, paga o pedágio | |
+| Espaço | Buzina, paga a parada | |
 | P | Pausa | |
 | M | Centra o volante | |
 | ESC | Volta ao menu | |
@@ -38,7 +42,7 @@ O jogo também lê o volante do ColecoVision (Expansion Module 2, com cabo adapt
 
 ## Como funciona
 
-- A estrada é desenhada em 3D no PC (`tools/world.c` e `tools/world2.c`) e comprimida em tiles da SCREEN 4 (`tools/enc.cpp`).
+- A estrada é desenhada em 3D no PC (`tools/world.c`, `world2.c` e `world3.c`) e comprimida em tiles da SCREEN 4 (`tools/enc.cpp`).
 - Cada estrada tem duas vistas: a da faixa da direita e a da faixa da esquerda.
 - No MSX, a posição do caminhão escolhe o quadro. O programa, em Z80, está em `src/`.
 - Os quadros ficam na MegaRAM e em parte da memória de vídeo.
@@ -51,7 +55,7 @@ Precisa de Linux, `gcc`, `g++`, Python 3 com `numpy` e `Pillow`, e do [sjasmplus
 SJASM=/caminho/do/sjasmplus ./gerar.sh
 ```
 
-Os três disquetes saem em `out/`.
+Os quatro disquetes saem em `out/`.
 
 ## Situação
 
@@ -61,7 +65,7 @@ Protótipo jogável, testado no emulador WebMSX. Ainda falta o teste em um MSX2 
 
 Criação: **Garrettimus**. Programação e gráficos feitos com o Claude.
 
-As estradas são inspiradas na Rodovia dos Imigrantes e na Transamazônica, com distâncias comprimidas. O Expresso Meteoro é uma empresa inventada.
+As estradas são inspiradas na Rodovia dos Imigrantes, na Transamazônica e na Rio–Santos, com distâncias comprimidas. O Expresso Meteoro é uma empresa inventada.
 
 ## Licença
 

@@ -526,8 +526,8 @@ sim:    ; ----- M: esta posicao do volante passa a ser o centro
         jr c,.fr
         ld hl,-1300
 .fr:    ld a,(FLAGS)
-        rrca
-        jr c,.we        ; terra: freia menos
+        and 2
+        jr nz,.we        ; terra: freia menos
         ld a,(tempo)
         cp 3
         jr z,.wt
@@ -792,8 +792,8 @@ sim:    ; ----- M: esta posicao do volante passa a ser o centro
         ld a,16
         call z,saymsg
 .nc:    ld a,(FLAGS)
-        rrca
-        jr nc,.nco
+        and 2
+        jr z,.nco
         ld a,(vb)       ; terra: um tranco de vez em quando
         and 7Fh
         jr nz,.nco
@@ -1171,6 +1171,8 @@ zona:   ld hl,ZONAS
         or a
         ret z
         ld c,a
+        cp 3
+        jr z,.barr
         cp b
         jr nz,.entra
         dec a
@@ -1184,6 +1186,20 @@ zona:   ld hl,ZONAS
         ld a,3
         ld b,7
         jp sfx
+.barr:  ld hl,(latx)    ; queda de barreira na faixa da direita
+        ld de,480
+        add hl,de
+        bit 7,h
+        ret nz          ; vai pela esquerda: passou
+        ld a,28
+        call pancada
+        ld de,8*256
+        call hurt
+        xor a
+        ld (v+2),a
+        ld hl,-780      ; para e sai ja ao lado dela
+        ld (latx),hl
+        ret
 .entra: dec c
         jr nz,.lama
         ld a,(v+2)
@@ -1284,6 +1300,17 @@ atras:  ld a,(rrt)      ; carreta que ficou para tras
         ld a,(rlt)
         or a
         ret z
+        ld e,a
+        ld a,(ZONAS)    ; no trecho da barreira quem vem atras espera
+        cp 3
+        jr nz,.lv
+        ld a,(curmod)
+        cp 3
+        jr nz,.lv
+        ld a,40
+        ld (rld+1),a
+        ret
+.lv:    ld a,e
         ld hl,(rld)
         inc c
         jr z,.dentro
@@ -1409,8 +1436,8 @@ event:  or a
         ld (ix+7),255
         ret
 .radar: ld a,(FLAGS)
-        rrca
-        jr nc,.ra
+        and 2
+        jr z,.ra
         ld a,(v+2)      ; boi na pista
         cp 46
         ld a,17
@@ -1479,8 +1506,8 @@ pedagio:
         ld hl,TPED2
         jr c,.ok
         ld a,(FLAGS)
-        rrca
-        jr c,.ba
+        and 8
+        jr nz,.ba
         ld hl,fines     ; furou a fila do pedagio
         inc (hl)
         jr .mu

@@ -1063,7 +1063,20 @@ hint:   ld a,(nivel)
         ld a,(tr+3)
         cp 60
         jp c,.s
-.zz:    ld a,(curmod)   ; ponte logo adiante
+.zz:    ld a,(FLAGS)
+        and 2
+        jr nz,.z1
+        ld a,(curmod)   ; barreira caida logo adiante
+        cp 3
+        jr nz,.ob
+        ld b,20
+        ld a,(frleft)
+        cp 78
+        jr nc,.ob
+        cp 36
+        jp nc,.s
+        jr .ob
+.z1:    ld a,(curmod)   ; ponte logo adiante
         cp 2
         jr nz,.z2
         ld b,18
@@ -1401,9 +1414,9 @@ setpal: ; paleta do para-brisa conforme o tempo; no tunel vale a normal
         ret
 cobre:  ; nz = debaixo do tunel (corredor de mata nao conta)
         ld a,(FLAGS)
-        rrca
+        and 4
         ld a,0
-        jr c,.m
+        jr nz,.m
         ld a,(intun)
 .m:     or a
         ret

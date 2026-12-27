@@ -20,7 +20,11 @@
 #endif      // metros por quadro
 #define VIEW 130
 typedef unsigned char u8; typedef struct{float x,y,z;}V;
+#ifdef EST3
+#include "pal3.h"
+#else
 #include "pal2.h"
+#endif
 enum{K,DG,MG,LG,AS,GR,LC,WH,H1,H2,H3,SK,FG,BR,YE,RD};
 static float zb[H][W];static u8 fb[H][W];
 static float fogd=400,fogs=60;static V fogc={6,7,7};static float dark=0; // dark: 1 = dentro do tunel

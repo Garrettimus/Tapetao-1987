@@ -9,7 +9,9 @@
 #include <algorithm>
 #include <string>
 using namespace std;typedef unsigned char u8;typedef unsigned long long u64;
-#ifdef EST2
+#ifdef EST3
+#include "pal3.h"
+#elif defined(EST2)
 #include "pal2.h"
 #else
 static const u8 PAL[16][3]={{0,0,0},{0,2,1},{1,3,1},{3,5,1},{2,2,2},{4,4,4},{6,6,5},{7,7,7},{2,4,3},{3,5,5},{5,6,6},{3,5,7},{6,7,7},{4,2,1},{7,5,1},{6,1,1}};
