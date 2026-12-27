@@ -32,7 +32,7 @@ Na **Imigrantes**, você desce do planalto para a Baixada Santista. Na **Transam
 - **Pedágio (Imigrantes):** são dois, de Cz$ 150 cada. Chegue abaixo de 30 km/h; quem passa correndo leva multa de Cz$ 800.
 - **Balsa (Transamazônica):** a travessia custa Cz$ 250. Quem chega correndo estraga parte da carga.
 - **Para pagar:** aperte Espaço ou o botão A. O relógio fica parado enquanto você paga.
-- **Na chegada:** veja quanto recebeu e aperte Espaço para voltar ao menu.
+- **Na chegada:** veja quanto recebeu. Quando aparecer “APERTE ESPAÇO” no meio da tela, aperte para voltar ao menu.
 
 ### Os níveis
 

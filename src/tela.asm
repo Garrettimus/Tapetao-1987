@@ -1785,6 +1785,139 @@ pausa:  call teclap
         ld a,1
         ld (textd),a
         ret
+; aviso grande no meio da tela, sobre a estrada parada (fileiras 8 a 11)
+AVS     equ 200         ; blocos 200-254 do terco do meio: a faixa cobre todos os que os usavam
+aviso:  xor a
+        ld (tr),a
+        ld (tr+12),a
+        ld (wip),a
+        ld a,(vpage)
+        call setpg
+        ld hl,0800h+AVS*8
+        call setw
+        ld de,TAVI
+        ld b,13
+.c:     push bc
+        ld a,(de)
+        inc de
+        push de
+        sub 32
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld de,FONTR
+        add hl,de
+        call .meia      ; metade de cima, esquerda e direita
+        ld de,4
+        add hl,de
+        call .meia
+        pop de
+        pop bc
+        djnz .c
+        ld a,0FFh       ; fio de cima, fio de baixo e fundo
+        call .o2
+        ld b,12
+.z:     xor a
+        out (VDW),a
+        djnz .z
+        ld a,0FFh
+        call .o2
+        ld b,8
+.z2:    xor a
+        out (VDW),a
+        djnz .z2
+        ld hl,2800h+AVS*8
+        call setw
+        ld bc,55*8
+.cr:    ld a,0E0h       ; amarelo no preto
+        out (VDW),a
+        dec bc
+        ld a,b
+        or c
+        jr nz,.cr
+        xor a
+        call setpg
+        ld hl,1902h     ; tabela de nomes que esta na tela
+        ld a,(nsel)
+        or a
+        jr z,.n
+        ld h,1Dh
+.n:     ld c,AVS+52
+        call .fio
+        ld c,AVS
+        call .lin
+        ld c,AVS+2
+        call .lin
+        ld c,AVS+53
+.fio:   push hl
+        call setw2
+        ld b,28
+.f:     ld a,c
+        out (VDW),a
+        nop
+        djnz .f
+        jr .pr
+.lin:   push hl
+        call setw2
+        ld a,AVS+54
+        out (VDW),a
+        ld b,13
+.l:     ld a,c
+        out (VDW),a
+        inc a
+        nop
+        out (VDW),a
+        add a,3
+        ld c,a
+        djnz .l
+        ld a,AVS+54
+        out (VDW),a
+.pr:    pop hl
+        ld de,32
+        add hl,de
+        ret
+.meia:  push hl         ; 4 linhas da letra: bloco da esquerda, depois o da direita
+        ld c,0
+        call .bl
+        pop hl
+        push hl
+        ld c,1
+        call .bl
+        pop hl
+        ret
+.bl:    ld b,4
+.b1:    ld a,(hl)
+        inc hl
+        bit 0,c
+        jr nz,.b2
+        rrca
+        rrca
+        rrca
+        rrca
+.b2:    and 15
+        push hl
+        ld e,a
+        ld d,0
+        ld hl,DOBRA
+        add hl,de
+        ld a,(hl)
+        pop hl
+        call .o2
+        djnz .b1
+        ret
+.o2:    out (VDW),a
+        nop
+        nop
+        out (VDW),a
+        ret
+setw2:  push bc
+        call setw
+        pop bc
+        ret
+DOBRA   db 00h,03h,0Ch,0Fh,30h,33h,3Ch,3Fh,0C0h,0C3h,0CCh,0CFh,0F0h,0F3h,0FCh,0FFh
+TAVI    db "APERTE ESPA&O"
 waitend:
         ld sp,0F000h
         ld b,30
@@ -1792,6 +1925,7 @@ waitend:
         call cycle
         pop bc
         djnz .w
+        call aviso
 .k:     call cycle
         ld a,(cargo+1)  ; entrega feita: alterna com o aviso de continuar
         or a
